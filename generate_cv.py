@@ -1,3 +1,4 @@
+import lib.session
 import os
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
