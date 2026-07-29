@@ -149,7 +149,7 @@ void main() {
             'Diploma in Computer Science & Technology Complete Certificate'),
         findsOneWidget);
     expect(
-        find.textContaining('SparkTech Agency (Btupia Group)'), findsWidgets);
+        find.textContaining('SparkTech Agency (Betopia Group)'), findsWidgets);
     expect(find.textContaining('BDCalling Academy'), findsWidgets);
     expect(
         find.textContaining('Northern University Bangladesh'), findsWidgets);

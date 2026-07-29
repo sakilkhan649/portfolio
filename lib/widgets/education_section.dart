@@ -41,7 +41,7 @@ class EducationSection extends StatelessWidget {
   static const List<Map<String, dynamic>> _certificates = [
     {
       'title': 'App Development with Flutter Course Complete Certificate',
-      'issuer': 'BDCalling Academy (Btupia Group)',
+      'issuer': 'BDCalling Academy (Betopia Group)',
       'date': '30 November, 2025 | Batch: Flutter-1',
       'idNo': 'ID NO: BAC-P-25-399',
       'imagePath': 'assets/images/flutter_certificate.jpg',

@@ -13,11 +13,11 @@ class ExperienceSection extends StatelessWidget {
 
   static const List<Map<String, dynamic>> _experiences = [
     {
-      'role': 'Flutter Developer – SparkTech Agency (Btupia Group)',
+      'role': 'Flutter Developer – SparkTech Agency (Betopia Group)',
       'period': 'Present | Dhaka, Bangladesh',
       'icon': Icons.rocket_launch_outlined,
       'bullets': [
-        'Working as a Flutter Developer at SparkTech Agency (Btupia Group), building high-performance, scalable mobile and web applications.',
+        'Working as a Flutter Developer at SparkTech Agency (Betopia Group), building high-performance, scalable mobile and web applications.',
         'Developing and publishing production-ready applications on Apple App Store & Google Play Store (e.g., COP UK- PIWC Stoneyburn, Ekkali, DramaBox).',
         'Architected real-time messaging systems using Socket.io, REST APIs, and Firebase Cloud services with responsive ScreenUtil layouts.',
       ],

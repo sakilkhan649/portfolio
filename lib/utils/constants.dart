@@ -27,7 +27,7 @@ class AppConstants {
       'Firebase integration, state management, and crafting minimalist, proportional user experiences.';
 
   static const String aboutMeDetailed =
-      'Hello! I am Sakil Hossen, a passionate Flutter Developer currently working at SparkTech Agency (Btupia Group). '
+      'Hello! I am Sakil Hossen, a passionate Flutter Developer currently working at SparkTech Agency (Betopia Group). '
       'I specialize in transforming creative ideas into high-quality, proportional mobile and web applications '
       'using Flutter, Dart, and GetX.\n\n'
       'I hold a Diploma in Computer Science & Technology from Feni Polytechnic Institute, completed an intensive '

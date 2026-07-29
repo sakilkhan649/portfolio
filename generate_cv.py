@@ -182,7 +182,7 @@ def build_pdf():
     
     # Job 1
     job1_header = [
-        [Paragraph("<b>Flutter Developer</b> | SparkTech Agency (Btupia Group)", job_title_style),
+        [Paragraph("<b>Flutter Developer</b> | SparkTech Agency (Betopia Group)", job_title_style),
          Paragraph("Present", job_date_style)]
     ]
     t_job1 = Table(job1_header, colWidths=[380, 150])
@@ -201,7 +201,7 @@ def build_pdf():
     
     # Job 2
     job2_header = [
-        [Paragraph("<b>Flutter Industrial Attachment Trainee</b> | BDCalling Academy", job_title_style),
+        [Paragraph("<b>Flutter Industrial Attachment Trainee</b> | BDCalling Academy (Betopia Group)", job_title_style),
          Paragraph("Industrial Attachment", job_date_style)]
     ]
     t_job2 = Table(job2_header, colWidths=[380, 150])
