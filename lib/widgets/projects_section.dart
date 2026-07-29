@@ -119,12 +119,33 @@ class ProjectsSection extends StatelessWidget {
           const SizedBox(height: 40),
 
           // ===================================================================
-          // 3. RESPONSIVE PROJECT CARDS GRID (GETX REACTIVE)
+          // 3. RESPONSIVE PROJECT CARDS GRID (GETX REACTIVE + ANIMATED SWITCHER)
           // ===================================================================
           Obx(
-            () => _buildProjectsGrid(
-              controller.filteredProjects,
-              crossAxisCount,
+            () => AnimatedSwitcher(
+              duration: const Duration(milliseconds: 350),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, animation) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0, 0.05),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  ),
+                );
+              },
+              child: KeyedSubtree(
+                key: ValueKey(controller.selectedCategory.value),
+                child: _buildProjectsGrid(
+                  controller.filteredProjects,
+                  crossAxisCount,
+                  controller.selectedCategory.value,
+                ),
+              ),
             ),
           ),
         ],
@@ -132,7 +153,11 @@ class ProjectsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildProjectsGrid(List<ProjectModel> projects, int columns) {
+  Widget _buildProjectsGrid(
+    List<ProjectModel> projects,
+    int columns,
+    String category,
+  ) {
     if (projects.isEmpty) {
       return const SizedBox();
     }
@@ -142,13 +167,27 @@ class ProjectsSection extends StatelessWidget {
         children: [
           for (int i = 0; i < projects.length; i++) ...[
             ProjectCard(project: projects[i])
-                .animate(key: ValueKey(projects[i].title), delay: (150 * i).ms)
-                .fadeIn(duration: 650.ms)
-                .slideY(begin: 0.35, end: 0, curve: Curves.easeOutCubic)
+                .animate(
+                  key: ValueKey('${projects[i].title}_$category'),
+                  delay: (100 * i).ms,
+                )
+                .fadeIn(duration: 500.ms, curve: Curves.easeOutCubic)
+                .scale(
+                  begin: const Offset(0.92, 0.92),
+                  end: const Offset(1, 1),
+                  duration: 500.ms,
+                  curve: Curves.easeOutBack,
+                )
+                .slideY(
+                  begin: 0.2,
+                  end: 0,
+                  duration: 500.ms,
+                  curve: Curves.easeOutCubic,
+                )
                 .shimmer(
-                  duration: 2200.ms,
-                  delay: (1000 + i * 350).ms,
-                  color: Colors.white.withValues(alpha: 0.3),
+                  duration: 2000.ms,
+                  delay: (800 + i * 250).ms,
+                  color: Colors.white.withValues(alpha: 0.25),
                 ),
             if (i < projects.length - 1) const SizedBox(height: 24),
           ],
@@ -171,19 +210,26 @@ class ProjectsSection extends StatelessWidget {
                 Expanded(
                   child: ProjectCard(project: rowProjects[j])
                       .animate(
-                        key: ValueKey(rowProjects[j].title),
-                        delay: (150 * j).ms,
+                        key: ValueKey('${rowProjects[j].title}_$category'),
+                        delay: (100 * (i + j)).ms,
                       )
-                      .fadeIn(duration: 650.ms)
+                      .fadeIn(duration: 500.ms, curve: Curves.easeOutCubic)
+                      .scale(
+                        begin: const Offset(0.92, 0.92),
+                        end: const Offset(1, 1),
+                        duration: 500.ms,
+                        curve: Curves.easeOutBack,
+                      )
                       .slideY(
-                        begin: 0.35,
+                        begin: 0.2,
                         end: 0,
+                        duration: 500.ms,
                         curve: Curves.easeOutCubic,
                       )
                       .shimmer(
-                        duration: 2200.ms,
-                        delay: (1000 + j * 350).ms,
-                        color: Colors.white.withValues(alpha: 0.3),
+                        duration: 2000.ms,
+                        delay: (800 + (i + j) * 250).ms,
+                        color: Colors.white.withValues(alpha: 0.25),
                       ),
                 )
               else

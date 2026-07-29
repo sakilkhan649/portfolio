@@ -6,7 +6,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/app_theme.dart';
 
 class EducationSection extends StatelessWidget {
@@ -69,7 +68,7 @@ class EducationSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,
-        vertical: 80.h,
+        vertical: 80,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -82,21 +81,21 @@ class EducationSection extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: isMobile ? 30.sp : 38.sp,
+                  fontSize: isMobile ? 26 : 38,
                 ),
           ).animate().fadeIn(duration: 500.ms).slideY(begin: -0.2, end: 0),
-          SizedBox(height: 12.h),
+          const SizedBox(height: 12),
           Container(
-            width: 70.w,
-            height: 4.h,
+            width: 70,
+            height: 4,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
               ),
-              borderRadius: BorderRadius.circular(2.r),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
-          SizedBox(height: 48.h),
+          const SizedBox(height: 48),
 
           // ===================================================================
           // 2. EDUCATION CARDS GRID / LIST
@@ -116,7 +115,7 @@ class EducationSection extends StatelessWidget {
                             index: i,
                           ),
                         ),
-                        if (i < _educations.length - 1) SizedBox(width: 28.w),
+                        if (i < _educations.length - 1) const SizedBox(width: 28),
                       ],
                     ],
                   ),
@@ -129,7 +128,7 @@ class EducationSection extends StatelessWidget {
                         data: _educations[i],
                         index: i,
                       ),
-                      if (i < _educations.length - 1) SizedBox(height: 24.h),
+                      if (i < _educations.length - 1) const SizedBox(height: 24),
                     ],
                   ],
                 );
@@ -137,7 +136,7 @@ class EducationSection extends StatelessWidget {
             },
           ),
 
-          SizedBox(height: 64.h),
+          const SizedBox(height: 64),
 
           // ===================================================================
           // 3. CERTIFICATES SECTION HEADER
@@ -148,21 +147,21 @@ class EducationSection extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: isMobile ? 24.sp : 30.sp,
+                  fontSize: isMobile ? 20 : 30,
                 ),
           ),
-          SizedBox(height: 10.h),
+          const SizedBox(height: 10),
           Container(
-            width: 50.w,
-            height: 3.h,
+            width: 50,
+            height: 3,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
               ),
-              borderRadius: BorderRadius.circular(2.r),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
-          SizedBox(height: 36.h),
+          const SizedBox(height: 36),
 
           // ===================================================================
           // 4. CERTIFICATE CARDS GRID / LIST
@@ -182,7 +181,7 @@ class EducationSection extends StatelessWidget {
                             index: i,
                           ),
                         ),
-                        if (i < _certificates.length - 1) SizedBox(width: 28.w),
+                        if (i < _certificates.length - 1) const SizedBox(width: 28),
                       ],
                     ],
                   ),
@@ -195,7 +194,7 @@ class EducationSection extends StatelessWidget {
                         data: _certificates[i],
                         index: i,
                       ),
-                      if (i < _certificates.length - 1) SizedBox(height: 24.h),
+                      if (i < _certificates.length - 1) const SizedBox(height: 24),
                     ],
                   ],
                 );
@@ -220,10 +219,10 @@ class _EducationCard extends StatelessWidget {
     final highlights = data['highlights'] as List<String>;
 
     return Container(
-      padding: EdgeInsets.all(isMobile ? 22.w : 30.w),
+      padding: EdgeInsets.all(isMobile ? 18 : 30),
       decoration: BoxDecoration(
         color: AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(22.r),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: AppTheme.primaryAccent.withValues(alpha: 0.3),
           width: 1,
@@ -244,37 +243,37 @@ class _EducationCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding: EdgeInsets.all(12.w),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: AppTheme.primaryAccent.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(14.r),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
                   data['icon'] as IconData,
                   color: AppTheme.primaryAccent,
-                  size: 26.sp,
+                  size: 26,
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
                   ),
-                  borderRadius: BorderRadius.circular(20.r),
+                  borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   data['badge'] as String,
                   style: TextStyle(
                     color: AppTheme.background,
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 22.h),
+          const SizedBox(height: 22),
 
           // Degree Title
           Text(
@@ -282,51 +281,51 @@ class _EducationCard extends StatelessWidget {
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: isMobile ? 18.sp : 22.sp,
+                  fontSize: isMobile ? 18 : 22,
                 ),
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: 8),
 
           // Institution & Period
           Text(
             data['institution'] as String,
             style: TextStyle(
               color: AppTheme.primaryAccent,
-              fontSize: isMobile ? 14.sp : 15.sp,
+              fontSize: isMobile ? 14 : 15,
               fontWeight: FontWeight.w700,
             ),
           ),
-          SizedBox(height: 4.h),
+          const SizedBox(height: 4),
           Text(
             data['period'] as String,
             style: TextStyle(
               color: AppTheme.textSecondary,
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: 22.h),
+          const SizedBox(height: 22),
 
           // Highlight points
           for (final point in highlights)
             Padding(
-              padding: EdgeInsets.only(bottom: 12.h),
+              padding: const EdgeInsets.only(bottom: 12),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.star,
                     color: AppTheme.primaryAccent,
-                    size: 16.sp,
+                    size: 16,
                   ),
-                  SizedBox(width: 10.w),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       point,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: AppTheme.textSecondary,
                             height: 1.5,
-                            fontSize: 14.sp,
+                            fontSize: 14,
                           ),
                     ),
                   ),
@@ -369,10 +368,10 @@ class _CertificateCard extends StatelessWidget {
     final badge = data['badge'] as String;
 
     return Container(
-      padding: EdgeInsets.all(isMobile ? 18.w : 24.w),
+      padding: EdgeInsets.all(isMobile ? 18 : 24),
       decoration: BoxDecoration(
         color: AppTheme.cardColor,
-        borderRadius: BorderRadius.circular(22.r),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: AppTheme.primaryAccent.withValues(alpha: 0.35),
           width: 1.2,
@@ -394,18 +393,18 @@ class _CertificateCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
                   ),
-                  borderRadius: BorderRadius.circular(16.r),
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
                   badge,
                   style: TextStyle(
                     color: AppTheme.background,
-                    fontSize: 11.sp,
+                    fontSize: 11,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -415,16 +414,16 @@ class _CertificateCard extends StatelessWidget {
                   issuer,
                   textAlign: TextAlign.right,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppTheme.primaryAccent,
-                    fontSize: 13.sp,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 14.h),
+          const SizedBox(height: 14),
 
           // Title
           Text(
@@ -432,27 +431,27 @@ class _CertificateCard extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: isMobile ? 16.sp : 18.sp,
+                  fontSize: isMobile ? 16 : 18,
                 ),
           ),
-          SizedBox(height: 6.h),
+          const SizedBox(height: 6),
           Text(
             '$date  |  $idNo',
             style: TextStyle(
               color: AppTheme.textSecondary,
-              fontSize: 12.sp,
+              fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: 16),
 
           // Thumbnail Preview
           ClipRRect(
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(14),
             child: Container(
               height: isMobile ? 220 : 270,
               width: double.infinity,
-              padding: EdgeInsets.all(8.w),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: AppTheme.background,
                 border: Border.all(
@@ -467,17 +466,17 @@ class _CertificateCard extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.workspace_premium,
                         color: AppTheme.primaryAccent,
-                        size: 48.sp,
+                        size: 48,
                       ),
-                      SizedBox(height: 8.h),
+                      const SizedBox(height: 8),
                       Text(
                         'Certificate Verified',
                         style: TextStyle(
                           color: AppTheme.textSecondary,
-                          fontSize: 13.sp,
+                          fontSize: 13,
                         ),
                       ),
                     ],
@@ -486,7 +485,7 @@ class _CertificateCard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 18.h),
+          const SizedBox(height: 18),
 
           // Action Buttons: View Certificate & Award Photo
           Wrap(
@@ -501,12 +500,12 @@ class _CertificateCard extends StatelessWidget {
                   backgroundColor: AppTheme.primaryAccent,
                   foregroundColor: AppTheme.background,
                   elevation: 0,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  textStyle: TextStyle(
-                    fontSize: 13.sp,
+                  textStyle: const TextStyle(
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -518,12 +517,12 @@ class _CertificateCard extends StatelessWidget {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.primaryAccent,
                   side: const BorderSide(color: AppTheme.primaryAccent, width: 1.5),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  textStyle: TextStyle(
-                    fontSize: 13.sp,
+                  textStyle: const TextStyle(
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -552,11 +551,11 @@ class _CertificateCard extends StatelessWidget {
       builder: (ctx) => Dialog(
         backgroundColor: AppTheme.cardColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Container(
           constraints: const BoxConstraints(maxWidth: 800, maxHeight: 720),
-          padding: EdgeInsets.all(20.w),
+          padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -568,7 +567,7 @@ class _CertificateCard extends StatelessWidget {
                       title,
                       style: TextStyle(
                         color: AppTheme.textPrimary,
-                        fontSize: 18.sp,
+                        fontSize: 18,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -579,21 +578,21 @@ class _CertificateCard extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 14.h),
+              const SizedBox(height: 14),
               Flexible(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(12),
                   child: Image.asset(
                     imagePath,
                     fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) => Center(
                       child: Padding(
-                        padding: EdgeInsets.all(40.w),
+                        padding: const EdgeInsets.all(40),
                         child: Text(
                           'Image preview unavailable in test environment',
                           style: TextStyle(
                             color: AppTheme.textSecondary,
-                            fontSize: 14.sp,
+                            fontSize: 14,
                           ),
                         ),
                       ),

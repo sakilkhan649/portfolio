@@ -207,8 +207,9 @@ class AppTheme {
   static double getHorizontalPadding(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     if (width >= 1400) return (width - 1200) / 2;
-    if (width >= 1024) return 80.0;
-    if (width >= 768) return 40.0;
-    return 20.0;
+    if (width >= 1200) return 60.0;
+    if (width >= 1024) return 32.0;
+    if (width >= 768) return 24.0;
+    return 16.0;
   }
 }

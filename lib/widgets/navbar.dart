@@ -6,7 +6,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../controllers/portfolio_controller.dart';
@@ -26,16 +25,17 @@ class Navbar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(80);
+  Size get preferredSize => const Size.fromHeight(90);
 
   @override
   Widget build(BuildContext context) {
     final PortfolioController controller = Get.find<PortfolioController>();
-    final isMobile = !AppTheme.isDesktop(context);
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isMobile = screenWidth < 1180;
     final horizontalPadding = AppTheme.getHorizontalPadding(context);
 
     return Container(
-      height: 80,
+      height: 90,
       padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
       decoration: BoxDecoration(
         color: AppTheme.background.withValues(alpha: 0.92),
@@ -44,235 +44,114 @@ class Navbar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // ===================================================================
           // 1. BRAND LOGO / NAME
           // ===================================================================
+          // 1. BRAND LOGO / NAME (CURSIVE SCRIPT STYLE LIKE MEICLOUDIE)
+          // ===================================================================
           InkWell(
             onTap: () => onNavTap(0),
-            borderRadius: BorderRadius.circular(8.r),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
-                    ),
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Text(
-                    'S',
-                    style: TextStyle(
-                      color: AppTheme.background,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 20,
-                    ),
-                  ),
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              child: Text(
+                AppConstants.name,
+                style: GoogleFonts.satisfy(
+                  color: AppTheme.primaryAccent,
+                  fontWeight: FontWeight.w700,
+                  fontSize: isMobile ? 26 : 30,
                 ),
-                const SizedBox(width: 12),
-                Text(
-                  AppConstants.name,
-                  style: GoogleFonts.satisfy(
-                    color: AppTheme.primaryAccent,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 28,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    color: AppTheme.primaryAccent,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ],
+              ),
             ),
           ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.2, end: 0),
 
+          if (!isMobile) const Spacer(),
+
           // ===================================================================
-          // 2. DESKTOP/TABLET NAV LINKS & CTA BUTTON
+          // 2. DESKTOP NAV LINKS & CTA BUTTON (ON THE RIGHT LIKE MEICLOUDIE)
           // ===================================================================
           if (!isMobile)
-            Flexible(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Obx(
-                  () => Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (int i = 0; i < navItems.length; i++)
-                        _NavButton(
-                          title: navItems[i],
-                          isActive: controller.activeNavIndex.value == i,
-                          onTap: () => onNavTap(i),
-                        ),
-                      const SizedBox(width: 16),
-                      _DownloadCVButton(
-                        onTap: () => controller.downloadCV(),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              child: Obx(
+                () => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (int i = 0; i < navItems.length; i++)
+                      _NavButton(
+                        title: navItems[i],
+                        isActive: controller.activeNavIndex.value == i,
+                        onTap: () => onNavTap(i),
                       ),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        tooltip: controller.isDarkMode.value
-                            ? 'Light Mode'
-                            : 'Dark Mode',
-                        icon: Icon(
+                    const SizedBox(width: 14),
+                    _DownloadCVButton(onTap: () => controller.downloadCV()),
+                    const SizedBox(width: 8),
+                    IconButton(
+                      tooltip:
                           controller.isDarkMode.value
-                              ? Icons.dark_mode_outlined
-                              : Icons.light_mode_outlined,
-                          color: AppTheme.getTextPrimary(context),
-                          size: 22,
-                        ),
-                        onPressed: () => controller.toggleTheme(),
+                              ? 'Light Mode'
+                              : 'Dark Mode',
+                      icon: Icon(
+                        controller.isDarkMode.value
+                            ? Icons.dark_mode_outlined
+                            : Icons.light_mode_outlined,
+                        color: AppTheme.getTextPrimary(context),
+                        size: 22,
                       ),
-                      const SizedBox(width: 4),
-                      IconButton(
-                        tooltip: 'More Menu',
-                        icon: Icon(
-                          Icons.menu,
-                          color: AppTheme.getTextPrimary(context),
-                          size: 26,
-                        ),
-                        onPressed: () =>
-                            _showExpandedMenuModal(context, controller),
+                      onPressed: () => controller.toggleTheme(),
+                    ),
+                    IconButton(
+                      tooltip: 'More Menu',
+                      icon: Icon(
+                        Icons.menu,
+                        color: AppTheme.getTextPrimary(context),
+                        size: 26,
                       ),
-                    ],
-                  ),
+                      onPressed: () =>
+                          _showExpandedMenuModal(context, controller),
+                    ),
+                  ],
                 ),
               ),
             ).animate().fadeIn(duration: 600.ms).slideX(begin: 0.2, end: 0),
+          if (isMobile) const Spacer(),
 
           // ===================================================================
-          // 3. MOBILE MENU ACTIONS
+          // 3. MOBILE/TABLET MENU ACTIONS
           // ===================================================================
           if (isMobile)
-            Flexible(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Obx(
-                  () => Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _DownloadCVButton(
-                        onTap: () => controller.downloadCV(),
-                      ),
-                      const SizedBox(width: 4),
-                      IconButton(
-                        tooltip: controller.isDarkMode.value
-                            ? 'Light Mode'
-                            : 'Dark Mode',
-                        icon: Icon(
-                          controller.isDarkMode.value
-                              ? Icons.dark_mode_outlined
-                              : Icons.light_mode_outlined,
-                          color: AppTheme.getTextPrimary(context),
-                          size: 22,
-                        ),
-                        onPressed: () => controller.toggleTheme(),
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          Icons.menu,
-                          color: AppTheme.getTextPrimary(context),
-                          size: 26,
-                        ),
-                        onPressed: () =>
-                            _showExpandedMenuModal(context, controller),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  void _showMobileMenu(BuildContext context, PortfolioController controller) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: AppTheme.cardColor,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 24),
-            child: Column(
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppTheme.borderColor,
-                    borderRadius: BorderRadius.circular(2),
+                _DownloadCVButton(onTap: () => controller.downloadCV()),
+                const SizedBox(width: 8),
+                IconButton(
+                  tooltip: controller.isDarkMode.value
+                      ? 'Light Mode'
+                      : 'Dark Mode',
+                  icon: Icon(
+                    controller.isDarkMode.value
+                        ? Icons.dark_mode_outlined
+                        : Icons.light_mode_outlined,
+                    color: AppTheme.getTextPrimary(context),
+                    size: 24,
                   ),
+                  onPressed: () => controller.toggleTheme(),
                 ),
-                const SizedBox(height: 20),
-                Obx(
-                  () => Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (int i = 0; i < navItems.length; i++)
-                        ListTile(
-                          title: Text(
-                            navItems[i],
-                            style: TextStyle(
-                              color: controller.activeNavIndex.value == i
-                                  ? AppTheme.primaryAccent
-                                  : AppTheme.textPrimary,
-                              fontWeight: controller.activeNavIndex.value == i
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                            ),
-                          ),
-                          trailing: controller.activeNavIndex.value == i
-                              ? const Icon(
-                                  Icons.arrow_forward_ios,
-                                  size: 16,
-                                  color: AppTheme.primaryAccent,
-                                )
-                              : null,
-                          onTap: () {
-                            Navigator.pop(context);
-                            onNavTap(i);
-                          },
-                        ),
-                      Divider(color: AppTheme.borderColor),
-                      ListTile(
-                        leading: const Icon(
-                          Icons.file_download_outlined,
-                          color: AppTheme.primaryAccent,
-                        ),
-                        title: const Text(
-                          'Download CV',
-                          style: TextStyle(
-                            color: AppTheme.primaryAccent,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        onTap: () {
-                          Navigator.pop(context);
-                          controller.downloadCV();
-                        },
-                      ),
-                    ],
+                IconButton(
+                  icon: Icon(
+                    Icons.menu,
+                    color: AppTheme.getTextPrimary(context),
+                    size: 28,
                   ),
+                  onPressed: () => _showExpandedMenuModal(context, controller),
                 ),
               ],
             ),
-          ),
-        );
-      },
+        ],
+      ),
     );
   }
 
@@ -295,7 +174,10 @@ class Navbar extends StatelessWidget implements PreferredSizeWidget {
               width: mobile ? double.infinity : 920,
               height: mobile ? double.infinity : 620,
               margin: mobile ? EdgeInsets.zero : const EdgeInsets.all(24),
-              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 32),
+              padding: EdgeInsets.symmetric(
+                horizontal: mobile ? 20 : 40,
+                vertical: mobile ? 20 : 32,
+              ),
               decoration: BoxDecoration(
                 color: AppTheme.getBg(context),
                 borderRadius: BorderRadius.circular(mobile ? 0 : 24),
@@ -360,10 +242,7 @@ class Navbar extends StatelessWidget implements PreferredSizeWidget {
                   Expanded(
                     child: mobile
                         ? SingleChildScrollView(
-                            child: _buildMenuLinksColumn(
-                              context,
-                              controller,
-                            ),
+                            child: _buildMenuLinksColumn(context, controller),
                           )
                         : Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -380,9 +259,7 @@ class Navbar extends StatelessWidget implements PreferredSizeWidget {
                               // Right Column: Profile Photo Card
                               Expanded(
                                 flex: 2,
-                                child: Center(
-                                  child: _buildMenuProfileCard(),
-                                ),
+                                child: Center(child: _buildMenuProfileCard()),
                               ),
                             ],
                           ),
@@ -464,7 +341,7 @@ class Navbar extends StatelessWidget implements PreferredSizeWidget {
               label: const Text('Download CV'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primaryAccent,
-                foregroundColor: AppTheme.background,
+                foregroundColor: const Color(0xFF0B0F19),
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
@@ -539,7 +416,7 @@ class Navbar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-class _NavButton extends StatefulWidget {
+class _NavButton extends StatelessWidget {
   final String title;
   final bool isActive;
   final VoidCallback onTap;
@@ -551,129 +428,118 @@ class _NavButton extends StatefulWidget {
   });
 
   @override
-  State<_NavButton> createState() => _NavButtonState();
-}
-
-class _NavButtonState extends State<_NavButton> {
-  bool _isHovered = false;
-
-  @override
   Widget build(BuildContext context) {
-    final color = widget.isActive || _isHovered
-        ? AppTheme.primaryAccent
-        : AppTheme.textSecondary;
+    final RxBool isHovered = false.obs;
 
-    return MouseRegion(
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                widget.title,
-                style: TextStyle(
-                  color: color,
-                  fontWeight:
-                      widget.isActive ? FontWeight.w700 : FontWeight.w500,
-                  fontSize: 15,
+    return Obx(() {
+      final bool hovered = isHovered.value;
+      final color = isActive || hovered
+          ? AppTheme.primaryAccent
+          : AppTheme.textSecondary;
+
+      return MouseRegion(
+        onEnter: (_) => isHovered.value = true,
+        onExit: (_) => isHovered.value = false,
+        child: GestureDetector(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: color,
+                    fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+                    fontSize: 16,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                height: 2,
-                width: widget.isActive || _isHovered ? 20 : 0,
-                decoration: BoxDecoration(
-                  color: AppTheme.primaryAccent,
-                  borderRadius: BorderRadius.circular(1),
+                const SizedBox(height: 6),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  height: 3,
+                  width: isActive || hovered ? 22 : 0,
+                  decoration: BoxDecoration(
+                    color: AppTheme.primaryAccent,
+                    borderRadius: BorderRadius.circular(1.5),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
 
-class _DownloadCVButton extends StatefulWidget {
+class _DownloadCVButton extends StatelessWidget {
   final VoidCallback onTap;
 
   const _DownloadCVButton({required this.onTap});
 
   @override
-  State<_DownloadCVButton> createState() => _DownloadCVButtonState();
-}
-
-class _DownloadCVButtonState extends State<_DownloadCVButton> {
-  bool _isHovered = false;
-
-  @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
-          ),
-          borderRadius: BorderRadius.circular(10.r),
-          boxShadow: _isHovered
-              ? [
-                  BoxShadow(
-                    color: AppTheme.primaryAccent.withValues(alpha: 0.4),
-                    blurRadius: 16,
-                    offset: const Offset(0, 4),
+    final RxBool isHovered = false.obs;
+    final bool isSmallMobile = MediaQuery.of(context).size.width < 420;
+
+    return Obx(() {
+      final bool hovered = isHovered.value;
+
+      return MouseRegion(
+        onEnter: (_) => isHovered.value = true,
+        onExit: (_) => isHovered.value = false,
+        child:
+            AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primaryAccent,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppTheme.primaryAccent.withValues(
+                          alpha: hovered ? 0.45 : 0.0,
+                        ),
+                        blurRadius: hovered ? 16.0 : 0.0,
+                        offset: hovered ? const Offset(0, 4) : Offset.zero,
+                      ),
+                    ],
                   ),
-                ]
-              : [],
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: widget.onTap,
-            borderRadius: BorderRadius.circular(10.r),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.file_download_outlined,
-                    color: AppTheme.background,
-                    size: 18,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Download CV',
-                    style: TextStyle(
-                      color: AppTheme.background,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: onTap,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isSmallMobile ? 10 : 16,
+                          vertical: isSmallMobile ? 8 : 10,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.file_download_outlined,
+                              color: const Color(0xFF0B0F19),
+                              size: isSmallMobile ? 16 : 18,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              'Download CV',
+                              style: TextStyle(
+                                color: const Color(0xFF0B0F19),
+                                fontWeight: FontWeight.w800,
+                                fontSize: isSmallMobile ? 13 : 15,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      )
-          .animate(
-            onPlay: (c) => Animate.defaultDuration != Duration.zero
-                ? c.repeat(reverse: false)
-                : null,
-          )
-          .shimmer(
-            duration: 2500.ms,
-            delay: 2000.ms,
-            color: Colors.white.withValues(alpha: 0.4),
-          ),
-    );
+                ),
+      );
+    });
   }
 }

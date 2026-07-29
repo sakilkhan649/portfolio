@@ -6,7 +6,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/app_theme.dart';
 
 class SkillsSection extends StatelessWidget {
@@ -57,7 +56,7 @@ class SkillsSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,
-        vertical: 80.h,
+        vertical: 80,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -70,21 +69,21 @@ class SkillsSection extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: isMobile ? 30.sp : 38.sp,
+                  fontSize: isMobile ? 26 : 38,
                 ),
           ).animate().fadeIn(duration: 500.ms).slideY(begin: -0.2, end: 0),
-          SizedBox(height: 12.h),
+          const SizedBox(height: 12),
           Container(
-            width: 70.w,
-            height: 4.h,
+            width: 70,
+            height: 4,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
               ),
-              borderRadius: BorderRadius.circular(2.r),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
-          SizedBox(height: 48.h),
+          const SizedBox(height: 48),
 
           // ===================================================================
           // 2. CATEGORIZED SKILL CARDS
@@ -103,7 +102,7 @@ class SkillsSection extends StatelessWidget {
                           index: i,
                         ),
                       ),
-                      if (i < _skillCategories.length - 1) SizedBox(width: 24.w),
+                      if (i < _skillCategories.length - 1) const SizedBox(width: 24),
                     ],
                   ],
                 );
@@ -115,14 +114,14 @@ class SkillsSection extends StatelessWidget {
                         category: _skillCategories[i],
                         index: i,
                       ),
-                      if (i < _skillCategories.length - 1) SizedBox(height: 24.h),
+                      if (i < _skillCategories.length - 1) const SizedBox(height: 24),
                     ],
                   ],
                 );
               }
             },
           ),
-          SizedBox(height: 70.h),
+          const SizedBox(height: 70),
 
           // ===================================================================
           // 3. SECTION HEADER: TOOL STACK (MATCHING TECHNICAL SKILLS)
@@ -132,21 +131,21 @@ class SkillsSection extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: isMobile ? 30.sp : 38.sp,
+                  fontSize: isMobile ? 26 : 38,
                 ),
           ).animate().fadeIn(duration: 500.ms).slideY(begin: -0.2, end: 0),
-          SizedBox(height: 12.h),
+          const SizedBox(height: 12),
           Container(
-            width: 70.w,
-            height: 4.h,
+            width: 70,
+            height: 4,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
               ),
-              borderRadius: BorderRadius.circular(2.r),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
-          SizedBox(height: 40.h),
+          const SizedBox(height: 40),
 
           // ===================================================================
           // 4. TOOL STACK CARD
@@ -183,10 +182,10 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-        padding: EdgeInsets.all(isMobile ? 24.w : 28.w),
+        padding: EdgeInsets.all(isMobile ? 18 : 28),
         decoration: BoxDecoration(
           color: _isHovered ? AppTheme.cardHoverColor : AppTheme.cardColor,
-          borderRadius: BorderRadius.circular(22.r),
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: _isHovered
                 ? AppTheme.primaryAccent
@@ -216,18 +215,18 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
             Row(
               children: [
                 Container(
-                  padding: EdgeInsets.all(12.w),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: AppTheme.primaryAccent.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(14.r),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(
                     category['icon'] as IconData,
                     color: AppTheme.primaryAccent,
-                    size: 26.sp,
+                    size: 24,
                   ),
                 ),
-                SizedBox(width: 14.w),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,16 +236,16 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               color: AppTheme.textPrimary,
                               fontWeight: FontWeight.w800,
-                              fontSize: 18.sp,
+                              fontSize: isMobile ? 16 : 18,
                             ),
                       ),
-                      SizedBox(height: 4.h),
+                      const SizedBox(height: 4),
                       Container(
-                        height: 3.h,
-                        width: 40.w,
+                        height: 3,
+                        width: 40,
                         decoration: BoxDecoration(
                           color: AppTheme.primaryAccent,
-                          borderRadius: BorderRadius.circular(2.r),
+                          borderRadius: BorderRadius.circular(2),
                         ),
                       ),
                     ],
@@ -254,12 +253,12 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
                 ),
               ],
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
             Divider(
               color: AppTheme.borderColor.withValues(alpha: 0.5),
               height: 1,
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
 
             // Skills List
             for (final skill in skills) ...[
@@ -267,19 +266,19 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    margin: EdgeInsets.only(top: 3.h),
-                    padding: EdgeInsets.all(4.w),
+                    margin: const EdgeInsets.only(top: 3),
+                    padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       color: AppTheme.primaryAccent.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.check,
                       color: AppTheme.primaryAccent,
-                      size: 13.sp,
+                      size: 13,
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -289,15 +288,15 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
                           style: TextStyle(
                             color: AppTheme.textPrimary,
                             fontWeight: FontWeight.w700,
-                            fontSize: 15.sp,
+                            fontSize: 15,
                           ),
                         ),
-                        SizedBox(height: 2.h),
+                        const SizedBox(height: 2),
                         Text(
                           skill['level']!,
                           style: TextStyle(
                             color: AppTheme.textSecondary,
-                            fontSize: 13.sp,
+                            fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -306,7 +305,7 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
                   ),
                 ],
               ),
-              if (skill != skills.last) SizedBox(height: 18.h),
+              if (skill != skills.last) const SizedBox(height: 18),
             ],
           ],
         ),
@@ -355,10 +354,10 @@ class _ToolStackCardState extends State<_ToolStackCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         width: double.infinity,
-        padding: EdgeInsets.all(isMobile ? 24.w : 36.w),
+        padding: EdgeInsets.all(isMobile ? 20 : 36),
         decoration: BoxDecoration(
           color: _isHovered ? AppTheme.cardHoverColor : AppTheme.cardColor,
-          borderRadius: BorderRadius.circular(22.r),
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: _isHovered
                 ? AppTheme.primaryAccent
@@ -386,13 +385,13 @@ class _ToolStackCardState extends State<_ToolStackCard> {
             int columns = constraints.maxWidth >= 850
                 ? 3
                 : (constraints.maxWidth >= 550 ? 2 : 1);
-            double spacing = 28.w;
+            double spacing = 20;
             double itemWidth =
                 (constraints.maxWidth - ((columns - 1) * spacing)) / columns;
 
             return Wrap(
               spacing: spacing,
-              runSpacing: 28.h,
+              runSpacing: 20,
               children: _toolStack.map((tool) {
                 return SizedBox(
                   width: itemWidth,
@@ -422,18 +421,18 @@ class _ToolStackItem extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          padding: EdgeInsets.all(10.w),
+          padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: AppTheme.primaryAccent.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
+          child: const Icon(
             Icons.workspace_premium,
             color: AppTheme.primaryAccent,
-            size: 22.sp,
+            size: 20,
           ),
         ),
-        SizedBox(width: 14.w),
+        const SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -444,16 +443,16 @@ class _ToolStackItem extends StatelessWidget {
                 style: TextStyle(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w700,
-                  fontSize: 16.sp,
+                  fontSize: 15,
                 ),
               ),
-              SizedBox(height: 3.h),
+              const SizedBox(height: 3),
               Text(
                 level,
                 style: TextStyle(
                   color: AppTheme.textSecondary,
                   fontWeight: FontWeight.w500,
-                  fontSize: 13.sp,
+                  fontSize: 13,
                 ),
               ),
             ],

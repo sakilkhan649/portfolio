@@ -188,6 +188,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text("Hi, I'm Sakil Hossen"), findsOneWidget);
+    expect(find.text("Sakil Hossen"), findsNWidgets(2));
   });
 }

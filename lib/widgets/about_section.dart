@@ -246,20 +246,22 @@ class AboutSection extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       itemCount: highlights.length,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: isMobile ? 1 : 2,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-        childAspectRatio: isMobile ? 2.8 : 1.4,
+        crossAxisCount: isMobile ? 2 : 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: isMobile
+            ? (MediaQuery.of(context).size.width < 400 ? 0.90 : 1.05)
+            : 1.4,
       ),
       itemBuilder: (context, index) =>
-          _buildHighlightCard(context, highlights[index], index),
+          _buildHighlightCard(context, highlights[index], index, isMobile: isMobile),
     );
   }
 
   Widget _buildHighlightCard(
-      BuildContext context, Map<String, dynamic> item, int index) {
+      BuildContext context, Map<String, dynamic> item, int index, {bool isMobile = false}) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(isMobile ? 14 : 20),
       decoration: BoxDecoration(
         color: AppTheme.cardColor,
         borderRadius: BorderRadius.circular(16),
@@ -270,7 +272,7 @@ class AboutSection extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(10),
+            padding: EdgeInsets.all(isMobile ? 8 : 10),
             decoration: BoxDecoration(
               color: AppTheme.primaryAccent.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
@@ -278,23 +280,28 @@ class AboutSection extends StatelessWidget {
             child: Icon(
               item['icon'] as IconData,
               color: AppTheme.primaryAccent,
-              size: 24,
+              size: isMobile ? 20 : 24,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: isMobile ? 8 : 12),
           Text(
             item['title'] as String,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w700,
-                  fontSize: 17,
+                  fontSize: isMobile ? 14 : 17,
                 ),
           ),
           const SizedBox(height: 4),
           Text(
             item['subtitle'] as String,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppTheme.textSecondary,
+                  fontSize: isMobile ? 11 : 13,
                 ),
           ),
         ],

@@ -97,13 +97,36 @@ class PortfolioController extends GetxController {
   final List<String> categories = ['All', 'Mobile App', 'Web App', 'Cross-Platform'];
 
   List<ProjectModel> get filteredProjects {
-    if (selectedCategory.value == 'All') {
+    final category = selectedCategory.value;
+    if (category == 'All') {
       return AppConstants.projects;
     }
-    return AppConstants.projects
-        .where((project) =>
-            project.techUsed.any((t) => t.toLowerCase().contains(selectedCategory.value.toLowerCase().split(' ')[0])))
-        .toList();
+    return AppConstants.projects.where((project) {
+      if (category == 'Mobile App') {
+        return project.techUsed.any((t) =>
+                t.toLowerCase().contains('flutter') ||
+                t.toLowerCase().contains('ios') ||
+                t.toLowerCase().contains('android') ||
+                t.toLowerCase().contains('mobile')) ||
+            project.description.toLowerCase().contains('mobile');
+      } else if (category == 'Cross-Platform') {
+        return project.techUsed.any((t) =>
+                t.toLowerCase().contains('flutter') ||
+                t.toLowerCase().contains('cross') ||
+                t.toLowerCase().contains('ios') ||
+                t.toLowerCase().contains('android')) ||
+            project.description.toLowerCase().contains('platform');
+      } else if (category == 'Web App') {
+        return project.techUsed.any((t) =>
+                t.toLowerCase().contains('flutter') ||
+                t.toLowerCase().contains('web') ||
+                t.toLowerCase().contains('firebase') ||
+                t.toLowerCase().contains('rest api') ||
+                t.toLowerCase().contains('socket.io')) ||
+            project.description.toLowerCase().contains('platform');
+      }
+      return true;
+    }).toList();
   }
 
   void filterByCategory(String category) {
@@ -268,6 +291,20 @@ class PortfolioController extends GetxController {
         margin: const EdgeInsets.all(16),
         borderRadius: 12,
       );
+    }
+  }
+
+  // ===========================================================================
+  // 6. LAUNCH SOCIAL MEDIA LINKS
+  // ===========================================================================
+  Future<void> launchSocialLink(String urlString) async {
+    try {
+      final Uri url = Uri.parse(urlString);
+      if (await canLaunchUrl(url)) {
+        await launchUrl(url, mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      debugPrint('Could not launch $urlString: $e');
     }
   }
 }

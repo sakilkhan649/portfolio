@@ -6,7 +6,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/app_theme.dart';
 
 class ExperienceSection extends StatelessWidget {
@@ -46,7 +45,7 @@ class ExperienceSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,
-        vertical: 80.h,
+        vertical: 80,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -59,21 +58,21 @@ class ExperienceSection extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: isMobile ? 30.sp : 38.sp,
+                  fontSize: isMobile ? 26 : 38,
                 ),
           ).animate().fadeIn(duration: 500.ms).slideY(begin: -0.2, end: 0),
-          SizedBox(height: 12.h),
+          const SizedBox(height: 12),
           Container(
-            width: 70.w,
-            height: 4.h,
+            width: 70,
+            height: 4,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [AppTheme.primaryAccent, AppTheme.secondaryAccent],
               ),
-              borderRadius: BorderRadius.circular(2.r),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
-          SizedBox(height: 48.h),
+          const SizedBox(height: 48),
 
           // ===================================================================
           // 2. VERTICAL TIMELINE CARDS
@@ -82,7 +81,7 @@ class ExperienceSection extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: _experiences.length,
-            separatorBuilder: (context, index) => SizedBox(height: 32.h),
+            separatorBuilder: (context, index) => const SizedBox(height: 32),
             itemBuilder: (context, index) {
               final exp = _experiences[index];
               return _ExperienceTimelineItem(
@@ -134,155 +133,160 @@ class _ExperienceTimelineItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMobile = AppTheme.isMobile(context);
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // 1. LEFT TIMELINE NODE & LINE
-        Column(
-          children: [
-            Container(
-              width: 46.w,
-              height: 46.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppTheme.cardColor,
-                border: Border.all(color: AppTheme.primaryAccent, width: 2),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primaryAccent.withValues(alpha: 0.3),
-                    blurRadius: 14,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Center(
-                child: Icon(icon, color: AppTheme.primaryAccent, size: 22.sp),
-              ),
-            ),
-            if (!isLast)
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // 1. LEFT TIMELINE NODE & LINE
+          Column(
+            children: [
               Container(
-                width: 2.w,
-                height: isMobile ? 260.h : 220.h,
-                margin: EdgeInsets.symmetric(vertical: 4.h),
+                width: 46,
+                height: 46,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      AppTheme.primaryAccent,
-                      AppTheme.primaryAccent.withValues(alpha: 0.1),
-                    ],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-                ),
-              ),
-          ],
-        ),
-        SizedBox(width: 24.w),
-
-        // 2. EXPERIENCE DETAILS CARD
-        Expanded(
-          child: Container(
-            padding: EdgeInsets.all(isMobile ? 20.w : 28.w),
-            decoration: BoxDecoration(
-              color: AppTheme.cardColor,
-              borderRadius: BorderRadius.circular(20.r),
-              border: Border.all(
-                color: AppTheme.primaryAccent.withValues(alpha: 0.25),
-                width: 1,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.primaryAccent.withValues(alpha: 0.08),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Role & Date Row
-                Text(
-                  role,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AppTheme.primaryAccent,
-                        fontWeight: FontWeight.w800,
-                        fontSize: isMobile ? 18.sp : 22.sp,
-                      ),
-                ),
-                SizedBox(height: 6.h),
-                Row(
-                  children: [
-                    Icon(Icons.calendar_month_outlined, size: 14.sp, color: AppTheme.textSecondary),
-                    SizedBox(width: 6.w),
-                    Text(
-                      period,
-                      style: TextStyle(
-                        color: AppTheme.textSecondary,
-                        fontSize: isMobile ? 13.sp : 14.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  shape: BoxShape.circle,
+                  color: AppTheme.cardColor,
+                  border: Border.all(color: AppTheme.primaryAccent, width: 2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppTheme.primaryAccent.withValues(alpha: 0.3),
+                      blurRadius: 14,
+                      offset: const Offset(0, 2),
                     ),
                   ],
                 ),
-                SizedBox(height: 18.h),
-
-                // Achievement Bullet Points
-                for (final bullet in bullets)
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 12.h),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          Icons.check_circle,
-                          color: AppTheme.primaryAccent,
-                          size: 16.sp,
-                        ),
-                        SizedBox(width: 10.w),
-                        Expanded(
-                          child: Text(
-                            bullet,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: AppTheme.textPrimary,
-                                  height: 1.5,
-                                  fontSize: 14.sp,
-                                ),
-                          ),
-                        ),
-                      ],
+                child: Center(
+                  child: Icon(icon, color: AppTheme.primaryAccent, size: 22),
+                ),
+              ),
+              if (!isLast)
+                Expanded(
+                  child: Container(
+                    width: 2,
+                    margin: const EdgeInsets.symmetric(vertical: 4),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          AppTheme.primaryAccent,
+                          AppTheme.primaryAccent.withValues(alpha: 0.1),
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
                     ),
                   ),
-                SizedBox(height: 12.h),
+                ),
+            ],
+          ),
+          SizedBox(width: isMobile ? 16 : 24),
 
-                // Tech Chips
-                Wrap(
-                  spacing: 8.w,
-                  runSpacing: 8.h,
-                  children: skills.map((skill) {
-                    return Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                      decoration: BoxDecoration(
-                        color: AppTheme.background,
-                        borderRadius: BorderRadius.circular(16.r),
-                        border: Border.all(color: AppTheme.borderColor),
-                      ),
-                      child: Text(
-                        skill,
-                        style: TextStyle(
-                          color: AppTheme.textPrimary,
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
+          // 2. EXPERIENCE DETAILS CARD
+          Expanded(
+            child: Container(
+              padding: EdgeInsets.all(isMobile ? 18 : 28),
+              decoration: BoxDecoration(
+                color: AppTheme.cardColor,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppTheme.primaryAccent.withValues(alpha: 0.25),
+                  width: 1,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.primaryAccent.withValues(alpha: 0.08),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Role & Date Row
+                  Text(
+                    role,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: AppTheme.primaryAccent,
+                          fontWeight: FontWeight.w800,
+                          fontSize: isMobile ? 18 : 22,
+                        ),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(Icons.calendar_month_outlined, size: 14, color: AppTheme.textSecondary),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          period,
+                          style: TextStyle(
+                            color: AppTheme.textSecondary,
+                            fontSize: isMobile ? 13 : 14,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                    );
-                  }).toList(),
-                ),
-              ],
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+
+                  // Achievement Bullet Points
+                  for (final bullet in bullets)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.check_circle,
+                            color: AppTheme.primaryAccent,
+                            size: 16,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              bullet,
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: AppTheme.textPrimary,
+                                    height: 1.5,
+                                    fontSize: isMobile ? 14 : 15,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+
+                  // Tech Chips
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: skills.map((skill) {
+                      return Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: AppTheme.background,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: AppTheme.borderColor),
+                        ),
+                        child: Text(
+                          skill,
+                          style: TextStyle(
+                            color: AppTheme.textPrimary,
+                            fontSize: isMobile ? 11 : 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
